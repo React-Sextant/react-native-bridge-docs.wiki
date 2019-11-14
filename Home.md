@@ -12,3 +12,5 @@
  - bridge
    - [ReactContext](/React-Sextant/react-native-bridge-docs/wiki/ReactContext)
    - [ReactContextBaseJavaModule](/React-Sextant/react-native-bridge-docs/wiki/ReactContextBaseJavaModule)
+ - [ReactActivity](/React-Sextant/react-native-bridge-docs/wiki/ReactActivity)
+ - [ReactActivityDelegate](/React-Sextant/react-native-bridge-docs/wiki/ReactActivityDelegate)
