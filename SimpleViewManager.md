@@ -21,6 +21,8 @@
 
 ## addEventEmitters
 子类可以重写此方法以在给定视图上安装自定义事件发射器。如果您的视图需要发出除基本触摸事件之外的事件，则可能需要重写此方法转到JS（例如滚动事件）。
+```java
+```
 
 ## onAfterUpdateTransaction
 在当前更新事务所有属性都已更新时触发回调（所有@ReactProp，如自定义属性值被改变或者继承的`style`被改变后）。如果要重写此方法，你应该调用`super.onAfterUpdateTransaction`因为ViewManager父类可能正在执行这个回调。
@@ -32,7 +34,7 @@
 ```
 
 ## getCommandsMap
-如果{@link ViewManager}的子类希望通过{@link UIManagerModule#dispatchViewManagerCommand}接收命令，应该重写此方法。返回命令名与随后在{@linkţreceive command}方法中使用的id之间的映射，只能为该特定{@link ViewManager}发送命令。
+如果`<T extends ViewManager>`子类希望通过`UIManagerModule#dispatchViewManagerCommand`接收命令，应该重写此方法。返回命令名与随后在`receiveCommand`方法中使用的`id`(通过findNodeHandle获取特定ViewManager的ViewTag)之间的映射，以达到为该特定ViewManager子类发送命令。
 
 ### `Java端`
 ```java
@@ -53,7 +55,7 @@ import { findNodeHandle } from 'react-native'
 
 <ScrollView 
   ref={ref => {
-    this._handle = ReactNative.findNodeHandle(ref)
+    this._handle = findNodeHandle(ref)
   }}>
 >
 </ScrollView>
@@ -93,13 +95,27 @@ UIManager.dispatchViewManagerCommand(
 ```
 
 ## getExportedCustomBubblingEventTypeConstants
-通过冒泡触发事件
+同下，但应通过冒泡触发事件
 [https://stackoverflow.com/questions/34739670/creating-custom-ui-component-for-android-on-react-native-how-to-send-data-to-js/44207488#44207488](https://stackoverflow.com/questions/34739670/creating-custom-ui-component-for-android-on-react-native-how-to-send-data-to-js/44207488#44207488)
 
 
 
-## getExportedCustomDirectEventTypeConstants
-直接触发事件
+## `Map` getExportedCustomDirectEventTypeConstants
+返回传递给JS的配置数据映射(Map)，该映射键(key)为原生视图的事件`<T extends com.facebook.react.uimanager.events.Event>类`常量，值(value)为注册给JS的`MapBuilder.of("registrationName"," -自定义事件- ")`。
+原生事件应返回非冒泡(non-bubbling)的直接调度(directly-dispatched)事件类型。
+ - 例如：
+向JS端注册ViewPager的`onPageScroll`、`onPageScrollStateChanged`、`onPageSelected`事件。
+```java
+  import com.facebook.react.common.MapBuilder; 
+
+  @Override
+  public Map getExportedCustomDirectEventTypeConstants() {
+    return MapBuilder.of(
+        PageScrollEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageScroll"),
+        PageScrollStateChangedEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageScrollStateChanged"),
+        PageSelectedEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageSelected"));
+  }
+```
 
 ## getExportedViewConstants
 返回JavaScript可访问的特定常量的映射对象。这些常量是可通过`UIManager.<ViewName>.Constants`进行访问。
