@@ -93,6 +93,9 @@ UIManager.dispatchViewManagerCommand(
     }
   }
 ```
+> Q：和Module的@ReactMethod有什么区别❓<br/>
+> A：Command模式只负责发送事件，不能使用callback和promise，即无任何返回值
+
 
 ## getExportedCustomBubblingEventTypeConstants
 同下，但应通过冒泡触发事件
