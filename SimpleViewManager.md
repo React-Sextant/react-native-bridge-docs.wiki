@@ -1,3 +1,4 @@
+`import com.facebook.react.uimanager.SimpleViewManager`
 ## getName`抽象方法`
 返回此视图管理类的名称。这将在JavaScript端`requireNativeComponent()`中引用。
 ```java
@@ -30,7 +31,17 @@
   @Override
   protected void onAfterUpdateTransaction(SignaturePadView view) {
     super.onAfterUpdateTransaction(view);
+
   }
+```
+> 在View还未layout 时就会触发，所以加个保护
+```java
+  @RequiresApi(api = Build.VERSION_CODES.KITKAT)
+  @Override
+  public void onAfterUpdateTransaction(SignaturePadView view) {
+    if(view.isLayoutDirectionResolved())
+        // ...
+    }
 ```
 
 ## getCommandsMap
@@ -84,16 +95,23 @@ UIManager.dispatchViewManagerCommand(
           view.scrollTo(
                 (int)args.getDouble(0),
                 (int)args.getDouble(1),
-                args.getBoolean(2))
+                args.getBoolean(2));
+          return;  // 结束switch判断
       }
       case COMMAND_SCROLL_TO_END:{
           boolean animated = args.getBoolean(0);
-          view.scrollToEnd(animated)
+          view.scrollToEnd(animated)；
+          return；
       }
+      default:
+        throw new IllegalArgumentException(String.format(
+            "Unsupported command %d received by %s.",
+            commandType,
+            getClass().getSimpleName()));
     }
   }
 ```
-> Q：和Module的@ReactMethod有什么区别❓<br/>
+> Q：和Module的@ReactMethod有什么区别❓
 > A：Command模式只负责发送事件，不能使用callback和promise，即无任何返回值
 
 
