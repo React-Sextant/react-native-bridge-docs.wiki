@@ -57,6 +57,8 @@
     Map<String, Integer> map = new HashMap<>();
     map.put("scrollTo", COMMAND_SCROLL_TO);
     map.put("scrollToEnd", COMMAND_SCROLL_TO_END);
+
+    return map;
   }
 ```
 ### `JavaScript端`
