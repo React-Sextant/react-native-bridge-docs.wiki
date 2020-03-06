@@ -1,6 +1,7 @@
 `import com.facebook.react.uimanager.SimpleViewManager`
 ## getName`抽象方法`
 返回此视图管理类的名称。这将在JavaScript端`requireNativeComponent()`中引用。
+同[ReactContextBaseJavaModule#getName](#)
 ```java
   @Override
   public String getName(){
@@ -21,8 +22,38 @@
 当自定义原生组件被卸载(Unmount)时调用，常用于一些需要额外清理的（例如关闭摄像机、停止播放视频）。
 
 ## addEventEmitters
-子类可以重写此方法以在给定视图上安装自定义事件发射器。如果您的视图需要发出除基本触摸事件之外的事件，则可能需要重写此方法转到JS（例如滚动事件）。
+子类可以重写此方法，以在给定的View上安装自定义事件发射器(`EventDispatcher`)。 如果您的视图需要向JS发送基本触摸事件以外的**事件**( `com.facebook.react.uimanager.events.Event`)（例如滚动事件），则可能需要覆盖此方法。
+
 ```java
+@Override
+protected void addEventEmitters(ThemedReactContext reactContext, T view) {
+  /**
+   * 实例化与UIManagerModule关联的dispatcher
+   * **/
+  EventDispatcher dispatcher = reactContext.getNativeModule(UIManagerModule.class).getEventDispatcher();
+
+  // 派发事件，与getExportedCustomDirectEventTypeConstants相对应
+  dispatcher.dispatchEvent(new UIEvent(view.getId()))
+}
+```
+ - 例子: Modal发送onRequestClose()事件
+```java
+@Override
+protected void addEventEmitters(ThemedReactContext reactContext, final ReactModalHostView view) {
+    final EventDispatcher dispatcher = reactContext.getNativeModule(UIManagerModule.class).getEventDispatcher();
+    view.setOnRequestCloseListener(new ReactModalHostView.OnRequestCloseListener() {
+        @Override
+        public void onRequestClose(DialogInterface dialog) {
+          dispatcher.dispatchEvent(new RequestCloseEvent(view.getId()));
+        }
+    });
+    view.setOnShowListener(new DialogInterface.OnShowListener() {
+        @Override
+        public void onShow(DialogInterface dialog) {
+          dispatcher.dispatchEvent(new ShowEvent(view.getId()));
+        }
+    });
+}
 ```
 
 ## onAfterUpdateTransaction
@@ -118,25 +149,45 @@ UIManager.dispatchViewManagerCommand(
 
 
 ## getExportedCustomBubblingEventTypeConstants
-同下，但应通过冒泡触发事件
+返回传递给JS的配置数据映射，该映射定义了可以放置在本机视图上的合格事件。 这应该返回冒泡的直接分派事件类型，并指定使用哪种名称来订阅任何一种形式（冒泡/捕获）。
+同`getExportedCustomDirectEventTypeConstants`，但应通过冒泡触发事件。
+返回格式应遵循下面的格式：
+```
+{
+  "onTwirl": {
+    "phasedRegistrationNames": {
+        "bubbled": "onTwirl",
+        "captured": "onTwirlCaptured"
+    }
+  }
+}
+```
 [https://stackoverflow.com/questions/34739670/creating-custom-ui-component-for-android-on-react-native-how-to-send-data-to-js/44207488#44207488](https://stackoverflow.com/questions/34739670/creating-custom-ui-component-for-android-on-react-native-how-to-send-data-to-js/44207488#44207488)
 
 
 
 ## `Map` getExportedCustomDirectEventTypeConstants
 返回传递给JS的配置数据映射(Map)，该映射键(key)为原生视图的事件`<T extends com.facebook.react.uimanager.events.Event>类`常量，值(value)为注册给JS的`MapBuilder.of("registrationName"," -自定义事件- ")`。
-原生事件应返回非冒泡(non-bubbling)的直接调度(directly-dispatched)事件类型。
+原生事件应返回非冒泡(non-bubbling)的直接调度(directly-dispatched)事件类型。常和`addEventEmitters`配合使用。
+返回格式应遵循下面的格式：
+```
+{
+  "onTwirl": {
+    "registrationName": "onTwirl"
+  }
+}
+```
  - 例如：
-向JS端注册ViewPager的`onPageScroll`、`onPageScrollStateChanged`、`onPageSelected`事件。
+向JS端注册Modal的`onRequestClose`、`onShow`事件。
 ```java
   import com.facebook.react.common.MapBuilder; 
 
   @Override
-  public Map getExportedCustomDirectEventTypeConstants() {
-    return MapBuilder.of(
-        PageScrollEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageScroll"),
-        PageScrollStateChangedEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageScrollStateChanged"),
-        PageSelectedEvent.EVENT_NAME, MapBuilder.of("registrationName", "onPageSelected"));
+  public Map<String, Object> getExportedCustomDirectEventTypeConstants() {
+    return MapBuilder.<String, Object>builder()
+      .put(RequestCloseEvent.EVENT_NAME, MapBuilder.of("registrationName", "onRequestClose"))
+      .put(ShowEvent.EVENT_NAME, MapBuilder.of("registrationName", "onShow"))
+      .build();
   }
 ```
 

@@ -25,7 +25,36 @@ ReactContext reactContext = (ReactContext)getContext();
 
 ## getJSModule
 `return <T extends JavaScriptModule>`
-返回与此上下文关联的CatalystInstance的指定JS模块的句柄
+返回与此上下文关联的CatalystInstance的指定JS模块的句柄.
+
+#### 案例：通过`getJSModule`获取`RCTDeviceEventEmitter`原生事件消息发送给JS端
+ - java
+```java
+import com.facebook.react.bridge.ReactApplicationContext;
+import com.facebook.react.modules.core.DeviceEventManagerModule;
+
+mReactContext.getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+              .emit("YOUR_EVENTNAME",msg)
+   ```
+ - JavaScript `DeviceEventEmitter`用法
+```JavaScript
+import { DeviceEventEmitter } from 'react-native';
+
+DeviceEventEmitter.addListener('YOUR_EVENTNAME', (msg) => {
+   console.log(msg)
+ });
+```
+ - JavaScript `NativeEventEmitter`用法
+```JavaScript
+import { NativeModules } from 'react-native';
+const NativeEventEmitter = require('NativeEventEmitter');
+const { YourNativeModule } = NativeModules;
+
+this._eventEmitter = new NativeEventEmitter(YourNativeModule);
+this._eventEmitter.addListener("YOUR_EVENTNAME",(msg) => {
+   console.log(msg)
+})
+```
 
 ## `boolean` hasNativeModule
 判断是否存在与此ReactContext关联的指定模块接口的实例。
@@ -33,6 +62,30 @@ ReactContext reactContext = (ReactContext)getContext();
 ## getNativeModule
 `return <T extends NativeModule>`
 返回与此ReactContext关联的指定模块接口的实例。
+ - 例如：
+在module中为viewmanager添加指定tag事件
+```java
+@ReactMethod
+    public void getSignatureBitmap(final int viewTag, final Promise promise){
+
+        final ReactApplicationContext context = getReactApplicationContext();
+        UIManagerModule uiManager = context.getNativeModule(UIManagerModule.class);
+        uiManager.addUIBlock(new UIBlock() {
+            @Override
+            public void execute(NativeViewHierarchyManager nativeViewHierarchyManager) {
+                final SignaturePadView signaturePad;
+
+                try {
+                    signaturePad = (SignaturePadView) nativeViewHierarchyManager.resolveView(viewTag);
+                    promise.resolve(bitmapToString(signaturePad.getSignatureBitmap()));
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    promise.reject(e.getMessage());
+                }
+            }
+        });
+    }
+```
 
 ## `void` addLifecycleEventListener
 `LifecycleEventListener`用于接收Activity生命活动的监听器。

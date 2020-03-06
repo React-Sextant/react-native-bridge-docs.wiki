@@ -1,5 +1,5 @@
-> 部分方法与`SimpleViewManager`相同，共同继承`com.facebook.react.uimanager.ViewManager`
-
+`import com.facebook.react.uimanager.ViewGroupManager`
+> 部分方法与`SimpleViewManager`共同继承`com.facebook.react.uimanager.ViewManager`
 ## addView
 ViewGroup每添加一个Child单位时触发一次。
 

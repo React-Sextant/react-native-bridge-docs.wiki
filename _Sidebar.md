@@ -2,9 +2,9 @@
  - [文档简介](/React-Sextant/react-native-bridge-docs/wiki/文档简介)
 
 ## Android源码目录
- - [ReactActivity](/React-Sextant/react-native-bridge-docs/wiki/ReactActivity)
- - [ReactActivityDelegate](/React-Sextant/react-native-bridge-docs/wiki/ReactActivityDelegate)
- - [ReactContext](/React-Sextant/react-native-bridge-docs/wiki/ReactContext)
- - [ReactContextBaseJavaModule](/React-Sextant/react-native-bridge-docs/wiki/ReactContextBaseJavaModule)
- - [SimpleViewManager](/React-Sextant/react-native-bridge-docs/wiki/SimpleViewManager)
- - [ViewGroupManager](/React-Sextant/react-native-bridge-docs/wiki/ViewGroupManager)
+ - [ReactActivity.java](/React-Sextant/react-native-bridge-docs/wiki/ReactActivity)
+ - [ReactActivityDelegate.java](/React-Sextant/react-native-bridge-docs/wiki/ReactActivityDelegate)
+ - [ReactContext.java](/React-Sextant/react-native-bridge-docs/wiki/bridge/ReactContext)
+ - [ReactContextBaseJavaModule.java](/React-Sextant/react-native-bridge-docs/wiki/bridge/ReactContextBaseJavaModule)
+ - [SimpleViewManager.java](/React-Sextant/react-native-bridge-docs/wiki/uimanager/SimpleViewManager)
+ - [ViewGroupManager.java](/React-Sextant/react-native-bridge-docs/wiki/uimanager/ViewGroupManager)
