@@ -7,10 +7,10 @@
 ## Android源码目录
 #### com.facebook.react.*
  - uimanager
-   - [SimpleViewManager.java](/React-Sextant/react-native-bridge-docs/wiki/uimanager/SimpleViewManager)
-   - [ViewGroupManager.java](/React-Sextant/react-native-bridge-docs/wiki/uimanager/ViewGroupManager)
+   - [SimpleViewManager.java](/React-Sextant/react-native-bridge-docs/wiki/SimpleViewManager)
+   - [ViewGroupManager.java](/React-Sextant/react-native-bridge-docs/wiki/ViewGroupManager)
  - bridge
-   - [ReactContext.java](/React-Sextant/react-native-bridge-docs/wiki/bridge/ReactContext)
-   - [ReactContextBaseJavaModule.java](/React-Sextant/react-native-bridge-docs/wiki/bridge/ReactContextBaseJavaModule)
+   - [ReactContext.java](/React-Sextant/react-native-bridge-docs/wiki/ReactContext)
+   - [ReactContextBaseJavaModule.java](/React-Sextant/react-native-bridge-docs/wiki/ReactContextBaseJavaModule)
  - [ReactActivity.java](/React-Sextant/react-native-bridge-docs/wiki/ReactActivity)
  - [ReactActivityDelegate.java](/React-Sextant/react-native-bridge-docs/wiki/ReactActivityDelegate)
