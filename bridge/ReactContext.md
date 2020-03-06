@@ -45,6 +45,8 @@ DeviceEventEmitter.addListener('YOUR_EVENTNAME', (msg) => {
  });
 ```
  - JavaScript `NativeEventEmitter`用法
+   建议使用`NativeEventEmitter`而非`DeviceEventEmitter`，
+   因为后者无法避免**不同**`NativeModules`但**同**`eventName`时的状况
 ```JavaScript
 import { NativeModules } from 'react-native';
 const NativeEventEmitter = require('NativeEventEmitter');
