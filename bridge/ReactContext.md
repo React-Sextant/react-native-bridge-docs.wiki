@@ -25,9 +25,9 @@ ReactContext reactContext = (ReactContext)getContext();
 
 ## getJSModule
 `return <T extends JavaScriptModule>`
-返回与此上下文关联的CatalystInstance的指定JS模块的句柄.
+返回与此上下文关联的CatalystInstance的指定[JavaScriptModule]()的句柄.
 
-#### 案例：通过`getJSModule`获取`RCTDeviceEventEmitter`原生事件消息发送给JS端
+#### 案例：通过`getJSModule`借用`RCTDeviceEventEmitter`的`emit`方法将原生事件消息发送给JS端
  - java
 ```java
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -45,8 +45,8 @@ DeviceEventEmitter.addListener('YOUR_EVENTNAME', (msg) => {
  });
 ```
  - JavaScript `NativeEventEmitter`用法
-   建议使用`NativeEventEmitter`而非`DeviceEventEmitter`，
-   因为后者无法避免**不同**`NativeModules`但**同**`eventName`时的状况
+   <br/>建议使用`NativeEventEmitter`而非`DeviceEventEmitter`，
+   因为后者无法避免**不同**`NativeModules`但**同**`eventName`时的状况(`only ios`)
 ```JavaScript
 import { NativeModules } from 'react-native';
 const NativeEventEmitter = require('NativeEventEmitter');
