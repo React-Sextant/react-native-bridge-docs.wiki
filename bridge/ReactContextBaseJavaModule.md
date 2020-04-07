@@ -1,7 +1,6 @@
-# ReactContextBaseJavaModule
-
-## `string` getName
-返回此视图管理类的名称。这将在JavaScript端`NativeModules`中引用。
+`import com.facebook.react.bridge.ReactContextBaseJavaModule`
+## getName
+`string` 返回此视图管理类的名称。这将在JavaScript端`NativeModules`中引用。
  - ⚠️**DO NOT USE "RCT"**
     - 若名称前缀为"RCT"，在JS端引用时请忽略，如 "RCTCameraModule"的引用方式为`NativeModules.CameraModule`。
     - 因为React Native Android内部包使用RCT作为前缀。为了避免名称冲突，建议您在自己的类中使用RCT以外的三个字母的前缀。
@@ -15,8 +14,8 @@
   }
 ```
 
-## `Map<String, Object>` getConstants
-返回JavaScript可访问的特定常量的映射对象。支持JSON类型。
+## getConstants
+`Map<String, Object>` 返回JavaScript可访问的特定常量的映射对象。支持JSON类型。
 这些常量是可通过`CustomModule.Your_Constant`直接访问。
 ```java
   @Override
@@ -33,11 +32,13 @@
 获取此上下文当前附加的Activity，如果未附加则返回`null`。
 **请勿长期保存通过此方法返回的对象，这将导致内存泄漏。**
  - 例如：
-  永远不要将此方法返回的值存储在成员变量中。相反，在您实际需要currentActivity时再调用此方法，并确保检查null
+  永远不要将此方法返回的值存储在成员变量中。相反，在您实际需要`currentActivity`时再调用此方法，并确保检查`null`
   ```java
   if(getCurrentActivity() != null){
     getCurrentActivity().startActivity(intent)
   }
+
+  //Context mContext = getCurrentActivity() //错误示范
   ```
 
 ## getReactApplicationContext
@@ -46,16 +47,16 @@
 getReactApplicationContext().getPackageName();
 ```
 
-## `boolean` hasConstants
-对于大多数第三方包(packages)中，`hasConstant`几乎总是返回`true`。 默认情况下，如果您不知道你的包中是否有一些常量(constants)，则可以通过返回`true`来判断。
+## hasConstants
+`boolean` 对于大多数第三方包(packages)中，`hasConstant`几乎总是返回`true`。 默认情况下，如果您不知道你的包中是否有一些常量(constants)，则可以通过返回`true`来判断。
 
 ## initialize
 创建`CatalystInstance`之后，将在`{@link CatalystApplicationFragment#createCatalystInstance()}`的末尾处调用此方法，以初始化
 调用`CatalystInstance`或者JS modules的`NativeModules`。
 
-## `boolean` canOverrideExistingModule
-[https://blog.bam.tech/developer-news/how-to-speed-up-the-opening-of-your-application-react-native-on-android-using-turbo-modules](https://blog.bam.tech/developer-news/how-to-speed-up-the-opening-of-your-application-react-native-on-android-using-turbo-modules)
-如果要重写已注册的其他本机模块（例如核心(core)程序），则返回`true`。
+## canOverrideExistingModule
+`boolean` [https://blog.bam.tech/developer-news/how-to-speed-up-the-opening-of-your-application-react-native-on-android-using-turbo-modules](https://blog.bam.tech/developer-news/how-to-speed-up-the-opening-of-your-application-react-native-on-android-using-turbo-modules)
+<br/>如果要重写已注册的其他本机模块（例如核心(core)程序），则返回`true`。
 默认情况下，所有模块均返回`false`
 
 
