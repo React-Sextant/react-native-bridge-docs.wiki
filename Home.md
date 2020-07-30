@@ -1,19 +1,27 @@
 ![react-native-bridge](https://luokun.oss-cn-hangzhou.aliyuncs.com/github/react-native-limitations-best-practices-to-deal-with-them.png)
-> react-native 高级拓展开发文档！
+> 一个含个人倾向的react-native高级拓展开发文档！
 
 ## 简介
- - [文档简介](/React-Sextant/react-native-bridge-docs/wiki/文档简介)
+ - [文档简介](https://github.com/React-Sextant/react-native-bridge-docs/wiki/文档简介)
+
+## 文档
+ - [Easing](https://github.com/React-Sextant/react-native-bridge-docs/issues/2)
+ - [StyleSheet](https://github.com/React-Sextant/react-native-bridge-docs/issues/3)
+ - [Color](https://github.com/React-Sextant/react-native-bridge-docs/issues/4)
+ - [DeviceEventEmitter](https://github.com/React-Sextant/react-native-bridge-docs/issues/5)
+ - [NativeEventEmitter](https://github.com/React-Sextant/react-native-bridge-docs/issues/5)
+ - [findNodeHandle](https://github.com/React-Sextant/react-native-bridge-docs/issues/6)
 
 ## Android源码目录
 #### com.facebook.react.*
  - uimanager
-   - [SimpleViewManager.java](/React-Sextant/react-native-bridge-docs/wiki/SimpleViewManager)
-   - [ViewGroupManager.java](/React-Sextant/react-native-bridge-docs/wiki/ViewGroupManager)
+   - [SimpleViewManager](https://github.com/React-Sextant/react-native-bridge-docs/wiki/SimpleViewManager)
+   - [ViewGroupManager](https://github.com/React-Sextant/react-native-bridge-docs/wiki/ViewGroupManager)
  - bridge
-   - [ReactContext.java](/React-Sextant/react-native-bridge-docs/wiki/ReactContext)
-   - [ReactContextBaseJavaModule.java](/React-Sextant/react-native-bridge-docs/wiki/ReactContextBaseJavaModule)
- - [ReactActivity.java](/React-Sextant/react-native-bridge-docs/wiki/ReactActivity)
- - [ReactActivityDelegate.java](/React-Sextant/react-native-bridge-docs/wiki/ReactActivityDelegate)
+   - [ReactContext](https://github.com/React-Sextant/react-native-bridge-docs/wiki/ReactContext)
+   - [ReactContextBaseJavaModule](https://github.com/React-Sextant/react-native-bridge-docs/wiki/ReactContextBaseJavaModule)
+ - [ReactActivity](https://github.com/React-Sextant/react-native-bridge-docs/wiki/ReactActivity)
+ - [ReactActivityDelegate](https://github.com/React-Sextant/react-native-bridge-docs/wiki/ReactActivityDelegate)
  
 ## 踩坑实录
 
